@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+
+  <body>
+    <div class="js-container"></div>
+
+    <!-- External JS file (Task 1 style) -->
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      // ---- Variables to practice inserting into JSX ----
+      const name = "YourNameHere";
+
+      // Task 4/5 style calculations
+      const productCost = 10 + 2 * 8; // socks $10 + 2 shirts at $8
+      const shippingCost = 5;
+      const totalCost = productCost + shippingCost;
+
+      // Task 6 style date text: "Today is August 28"
+      const today = new Date();
+      const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+      const dateText = `Today is ${monthNames[today.getMonth()]} ${today.getDate()}`;
+
+      // ---- Small component (simple + reusable) ----
+      function ProductCard(props) {
+        return (
+          <div
+            style={{
+              border: "1px solid #ddd",
+              borderRadius: "10px",
+              padding: "14px",
+              width: "280px",
+              fontFamily: "Arial"
+            }}
+          >
+            <h3 style={{ margin: "0 0 8px" }}>{props.title}</h3>
+            <p style={{ margin: "0 0 8px" }}>{props.description}</p>
+            <p style={{ margin: "0 0 12px" }}>
+              <b>Price:</b> ${props.price}
+            </p>
+            <button style={{ padding: "8px 12px", cursor: "pointer" }}>
+              Add to Cart
+            </button>
+          </div>
+        );
+      }
+
+      // ---- App UI (JSX practice) ----
+      const topics = ["JSX expressions", "Components", "Lists (map)", "Variables"];
+
+      const app = (
+        <div style={{ fontFamily: "Arial", padding: "18px" }}>
+          <h1>Welcome to React Course</h1>
+
+          {/* Task 2 style */}
+          <p>My name is <b>{name}</b></p>
+          <button style={{ padding: "8px 12px" }}>React! I am excited</button>
+
+          <hr />
+
+          {/* JSX expression practice */}
+          <h2>JSX Math Practice</h2>
+          <p>4 + 5 = <b>{4 + 5}</b></p>
+
+          <hr />
+
+          {/* List practice */}
+          <h2>What we’re practicing</h2>
+          <ul>
+            {topics.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+
+          <hr />
+
+          {/* Task 4/5 style output */}
+          <h2>Order Summary</h2>
+          <p>Products cost: <b>${productCost}</b></p>
+          <p>Shipping cost: <b>${shippingCost}</b></p>
+          <p>Total cost: <b>${totalCost}</b></p>
+
+          <hr />
+
+          {/* Task 6 style */}
+          <p><i>{dateText}</i></p>
+
+          <hr />
+
+          {/* Task 3 style "card" design (simple) */}
+          <h2>Simple Product Card</h2>
+          <ProductCard
+            title="Cotton T-Shirt"
+            description="Soft, comfortable everyday shirt."
+            price={8}
+          />
+        </div>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(app);
+    </script>
+  </body>
+</html>

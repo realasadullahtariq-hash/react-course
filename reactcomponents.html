@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <link rel="stylesheet" href="react-basics.css" />
+  </head>
+  
+  <body>
+    <div class="js-container"></div>
+
+    
+
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+    
+ /*1. Create a simple input box component with a button (e.g. for chat message input)
+ 2. create input with closing tag and then without in react 
+ 3. then create button with send. */
+
+ //5. the as we have <div> extra then we can do <> </>
+
+  function InputBox() {
+  return (
+    <div>
+      <input  placeholder="Enter text here" />
+      <button>Submit</button>
+    </div>
+  );
+};
+
+//7. then add props as parameter and tell that prop.log is object
+//14. can also do destructuring in parameter like function ChatMessage({message, sender})
+function ChatMessages(props){
+//8. console.log(props); 
+    const message = props.message; // 13. can write const { message, sender } =props;
+//11. sender access through prop
+    const sender = props.sender;
+//9. insert {message}
+
+//12. if satement for sender and robot
+    if (sender==="robot") {
+        return (
+            <div>
+                
+                <img src="robot.png" width="50"/>
+                {message}
+            </div>
+
+        );
+    }
+//this was the previous one 
+    return (
+        <div>
+        {message}
+        <img src="user.png" width="50"/>
+        </div>
+
+    );
+
+    
+}
+
+//6. <ChatMessage message="hello chatbot"  /> and use in props
+
+//10.more messages with different
+//11. then add sender="user" and robot
+const app = (
+  <div>
+    
+    {InputBox()}
+    <InputBox></InputBox>
+
+    <ChatMessages message="hello chatbot"  sender="user"/>
+    <ChatMessages message="hello chatbot 1"  sender="robot"/>
+    <ChatMessages message="hello chatbot 2"  sender="user"/>
+    <ChatMessages message="hello chatbot 3"  sender="robot"/>
+    
+  </div>
+);
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(app);
+    </script>
+  
+</body>
+</html>

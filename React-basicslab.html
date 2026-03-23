@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <link rel="stylesheet" href="react-basics.css" />
+  </head>
+  
+  <body>
+    <div class="js-container"></div>
+
+    
+
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+    const productCost=8+10*2;
+    const shippingCost=10;
+    const totalCost=productCost+shippingCost;
+ /*1. Create a simple input box component with a button (e.g. for chat message input)
+ 2. create input with closing tag and then without in react 
+ 3. then create button with send. */
+
+ //5. the as we have <div> extra then we can do <> </>
+
+  function InputBox() {
+  return (
+    <div>
+      <input  placeholder="Enter text here" />
+      <button>Submit</button>
+    </div>
+  );
+};
+
+
+function ChatMessages(){
+  return (
+    <>
+      Hello Chatbot
+      <img src="robot.png" width="50"/>
+    </>
+
+  )
+}
+
+function ChatMessage({message, sender}) {
+  //const message=props.message;   6. this is step 6 and props as 
+  //const sender=props.sender;
+  //const { message, sender }= props;
+
+  /*if (sender==="robot") {
+     return (
+      <div>
+        
+        <img src="robot.png" width="50"/>
+        {message}
+        
+      </div>
+
+  );
+   
+  }*/ 
+  
+
+
+  return (
+    <div>
+      
+      {
+        sender==='robot' && (
+          <img src="robot.png" width="50"/>
+      )
+      }
+      {message}
+      {
+        sender==='user' && <img src="user.png" width="50"/>
+      }
+    
+      </div>
+
+  );
+
+}
+
+function App() {
+
+  const chatMessages=[{message:'hello chatbot', sender:'user'},
+  {message:'hello chatbot 1 More', sender:'robot'},
+  {message:'hello chatbot', sender:'user'},
+  {message:'hello chatbot 1 More', sender:'robot'}]
+
+  chatMessages.map((chatMessage, index) => {
+    return (
+      <ChatMessage 
+        key={index}
+        message={chatMessage.message} 
+        sender={chatMessage.sender} 
+      />
+    );
+  });
+
+// 4. apply here the component call using {InputBox()} and then <InputBox></InputBox>
+// 5. <ChatMessage  message="hello chatbot" 
+
+  return(
+    <div>
+      
+      {InputBox()}
+      <InputBox></InputBox>
+      
+      <ChatMessage 
+        message="hello chatbot" 
+        
+        sender="user" 
+      />
+      
+      <ChatMessage message="hello chatbot 1 More" sender="robot" />
+      <ChatMessage message="hello chatbot" sender="user" />
+      <ChatMessage message="hello chatbot 1 More" sender="robot" />
+    </div>
+
+  )
+
+
+}
+
+/*const div = (
+  <div>
+    <h2>Total cost is {totalCost}</h2>
+    {InputBox()}
+    <InputBox></InputBox>
+    <ChatMessage 
+      message="hello chatbot" 
+      sender="user" 
+    />
+    <ChatMessage message="hello chatbot 1 More" sender="robot" />
+    <ChatMessage message="hello chatbot" sender="user" />
+    <ChatMessage message="hello chatbot 1 More" sender="robot" />
+  </div>
+);*/
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  
+</body>
+</html>

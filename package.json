@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "create-vite": "^9.0.3",
+    "supersimpledev": "^8.6.4"
+  }
+}
